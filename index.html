@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>邀請好友</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f8f8f8;">
+  <h3>邀請好友中...</h3>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+(async () => {
+  try {
+    // 初始化 LIFF
+    await liff.init({ liffId: "2008359939-J95PORXd" });
+
+    // 檢查登入狀態
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+
+    // 官方帳號加好友連結
+    const joinUrl = "https://lin.ee/NjLwXl9";
+
+    // 開啟分享視窗（選擇朋友傳送官方帳號卡片）
+    const result = await liff.shareTargetPicker([
+      { type: "text", text: joinUrl }
+    ]);
+
+    // 若使用者取消或傳送完，關閉頁面
+    if (result) {
+      console.log("分享成功");
+    } else {
+      console.log("使用者取消分享");
+    }
+  } catch (err) {
+    alert("分享時發生錯誤：" + err.message);
+  } finally {
+    // 關閉 LIFF 視窗返回聊天室
+    liff.closeWindow();
+  }
+})();
+</script>
+</body>
+</html>
